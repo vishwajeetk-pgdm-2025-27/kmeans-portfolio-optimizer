@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Stock Portfolio Optimization | K-Means Clustering</title>
+  <link rel="stylesheet" href="style.css" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+  <header class="navbar">
+    <div class="container nav-inner">
+      <div>
+        <h1>Stock Portfolio Optimization using K-Means Clustering</h1>
+        <p class="subtitle">Nifty 50 Baseline vs. Nifty 50 + 10 Emerging Stocks (5-Year NSE Data)</p>
+      </div>
+      <div class="dev-badge">Developed by Vishwajeet Kolse</div>
+    </div>
+  </header>
+
+  <nav class="tabs-bar">
+    <div class="container tabs">
+      <button class="tab-btn active" data-tab="overview">1. Basket Comparison</button>
+      <button class="tab-btn" data-tab="clusters">2. K-Means Clusters & Holdings</button>
+      <button class="tab-btn" data-tab="codebase">3. Code & Git Branches</button>
+    </div>
+  </nav>
+
+  <main class="container">
+    <!-- TAB 1: OVERVIEW -->
+    <section id="overview" class="tab-panel active">
+      <div class="kpi-grid">
+        <div class="card">
+          <span class="label">Basket 1: Nifty 50 (Equal-Weight)</span>
+          <div class="metric-row">
+            <div><small>Volatility</small><h2 id="b1-vol">--</h2></div>
+            <div><small>Sharpe Ratio</small><h2 id="b1-sharpe">--</h2></div>
+          </div>
+        </div>
+
+        <div class="card highlight">
+          <span class="label">Basket 2: K-Means Cluster-Diversified</span>
+          <div class="metric-row">
+            <div><small>Volatility</small><h2 id="b2-vol">--</h2></div>
+            <div><small>Sharpe Ratio</small><h2 id="b2-sharpe">--</h2></div>
+          </div>
+        </div>
+
+        <div class="card">
+          <span class="label">Volatility Reduction</span>
+          <h2 id="delta-vol" class="positive">--</h2>
+          <p class="hint">Lower portfolio variance via cross-cluster inverse-vol weighting</p>
+        </div>
+
+        <div class="card">
+          <span class="label">Sharpe Ratio Improvement</span>
+          <h2 id="delta-sharpe" class="positive">--</h2>
+          <p class="hint">Higher risk-adjusted return vs. equal-weighted Nifty 50</p>
+        </div>
+      </div>
+
+      <div class="chart-grid-2">
+        <div class="card">
+          <h3>Volatility & Annualized Return (%)</h3>
+          <canvas id="volReturnChart"></canvas>
+        </div>
+        <div class="card">
+          <h3>Sharpe Ratio Comparison</h3>
+          <canvas id="sharpeChart"></canvas>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2: CLUSTERS & HOLDINGS -->
+    <section id="clusters" class="tab-panel">
+      <div class="chart-grid-2">
+        <div class="card">
+          <h3>K-Means Clusters: Return vs. Volatility</h3>
+          <canvas id="clusterScatterChart"></canvas>
+        </div>
+        <div class="card">
+          <h3>Elbow Method (Optimal K Selection)</h3>
+          <canvas id="elbowChart"></canvas>
+        </div>
+      </div>
+
+      <div class="card mt-20">
+        <h3>Selected Cluster-Diversified Holdings (Inverse-Volatility Weighted)</h3>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Ticker</th>
+                <th>Universe</th>
+                <th>Cluster</th>
+                <th>Ann. Return (%)</th>
+                <th>Volatility (%)</th>
+                <th>Sharpe</th>
+                <th>Weight (%)</th>
+              </tr>
+            </thead>
+            <tbody id="holdings-body"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 3: CODE & GIT BRANCHES -->
+    <section id="codebase" class="tab-panel">
+      <div class="card">
+        <div class="branch-header">
+          <div>
+            <h3>Repository Architecture & Git Branches</h3>
+            <p class="hint">Inspect each development branch, commit history, and core Python/JS implementation.</p>
+          </div>
+          <div class="branch-pills" id="branch-pills"></div>
+        </div>
+
+        <div class="branch-meta" id="branch-meta"></div>
+
+        <pre class="code-viewer"><code id="code-display"></code></pre>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      Stock Portfolio Optimization using K-Means Clustering &middot; <strong>Developed by Vishwajeet Kolse</strong>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
