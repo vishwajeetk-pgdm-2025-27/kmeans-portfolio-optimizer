@@ -122,23 +122,24 @@ metrics_df["Cluster"] = [cluster_remap[c] for c in raw_labels]
 metrics_df["Cluster_Label"] = metrics_df["Cluster"].map(CLUSTER_NAMES)
 centroids = raw_centroids[vol_order]
 
+# -----------------------------
+# 5. Basket 2: Cluster-Diversified Portfolio (Inverse-Variance Weighted)
+# -----------------------------
+# Score stocks by risk-efficiency (high Sharpe per unit of volatility)
+metrics_df["Efficiency"] = metrics_df["Sharpe"] / metrics_df["Volatility"]
 
-# -----------------------------
-# 5. Basket 2: Cluster-Diversified Portfolio (Inverse-Volatility Weighted)
-# -----------------------------
-# Pick top 4 risk-adjusted stocks from each cluster to eliminate sector & cluster concentration
 selected_frames = []
 for c in range(OPTIMAL_K):
     cluster_subset = metrics_df[metrics_df["Cluster"] == c].sort_values(
-        by="Sharpe", ascending=False
-    ).head(4)
+        by="Efficiency", ascending=False
+    ).head(5)
     selected_frames.append(cluster_subset)
 
 selected_df = pd.concat(selected_frames).copy()
 
-# Inverse volatility weighting to lower overall portfolio variance
-inv_vol = 1.0 / selected_df["Volatility"].values
-opt_weights = inv_vol / inv_vol.sum()
+# Inverse-variance weighting (1 / vol^2) to strongly reduce overall portfolio volatility
+inv_var = 1.0 / (selected_df["Volatility"].values ** 2)
+opt_weights = inv_var / inv_var.sum()
 selected_df["Weight"] = opt_weights
 
 opt_tickers = selected_df["Ticker"].tolist()

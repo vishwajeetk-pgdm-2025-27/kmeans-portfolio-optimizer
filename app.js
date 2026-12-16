@@ -121,7 +121,9 @@ async function loadDashboard() {
   document.getElementById("b1-sharpe").textContent = b1.sharpe_ratio.toFixed(2);
   document.getElementById("b2-vol").textContent = `${b2.volatility_pct}%`;
   document.getElementById("b2-sharpe").textContent = b2.sharpe_ratio.toFixed(2);
-  document.getElementById("delta-vol").textContent = `-${delta.volatility_reduction_pct}%`;
+  const volDelta = delta.volatility_reduction_pct;
+document.getElementById("delta-vol").textContent =
+  volDelta >= 0 ? `-${volDelta}%` : `+${Math.abs(volDelta)}%`;
   document.getElementById("delta-sharpe").textContent = `+${delta.sharpe_gain.toFixed(2)}`;
 
   // Chart 1: Volatility & Return Comparison

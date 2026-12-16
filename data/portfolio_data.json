@@ -17,13 +17,13 @@
     },
     "kmeans_diversified": {
       "name": "K-Means Cluster-Diversified (Nifty 50 + 10 Emerging)",
-      "annual_return_pct": 23.7,
-      "volatility_pct": 15.06,
-      "sharpe_ratio": 1.14
+      "annual_return_pct": 22.11,
+      "volatility_pct": 14.46,
+      "sharpe_ratio": 1.08
     },
     "delta": {
-      "volatility_reduction_pct": -9.16,
-      "sharpe_gain": 0.48
+      "volatility_reduction_pct": -4.83,
+      "sharpe_gain": 0.42
     }
   },
   "elbow_curve": [
@@ -550,7 +550,7 @@
       "return_pct": 23.46,
       "volatility_pct": 19.92,
       "sharpe": 0.85,
-      "weight_pct": 8.33
+      "weight_pct": 8.67
     },
     {
       "ticker": "ICICIBANK",
@@ -559,7 +559,25 @@
       "return_pct": 18.91,
       "volatility_pct": 19.96,
       "sharpe": 0.62,
-      "weight_pct": 8.31
+      "weight_pct": 8.63
+    },
+    {
+      "ticker": "BHARTIARTL",
+      "universe": "Nifty 50",
+      "cluster": 1,
+      "return_pct": 25.2,
+      "volatility_pct": 21.39,
+      "sharpe": 0.87,
+      "weight_pct": 7.52
+    },
+    {
+      "ticker": "MARUTI",
+      "universe": "Nifty 50",
+      "cluster": 0,
+      "return_pct": 15.9,
+      "volatility_pct": 23.21,
+      "sharpe": 0.41,
+      "weight_pct": 6.39
     },
     {
       "ticker": "TITAN",
@@ -568,7 +586,7 @@
       "return_pct": 17.31,
       "volatility_pct": 23.46,
       "sharpe": 0.46,
-      "weight_pct": 7.07
+      "weight_pct": 6.25
     },
     {
       "ticker": "AXISBANK",
@@ -577,7 +595,7 @@
       "return_pct": 17.5,
       "volatility_pct": 24.31,
       "sharpe": 0.45,
-      "weight_pct": 6.83
+      "weight_pct": 5.82
     },
     {
       "ticker": "BAJAJ-AUTO",
@@ -586,7 +604,7 @@
       "return_pct": 29.25,
       "volatility_pct": 24.62,
       "sharpe": 0.92,
-      "weight_pct": 6.74
+      "weight_pct": 5.68
     },
     {
       "ticker": "HDFCLIFE",
@@ -595,7 +613,7 @@
       "return_pct": 1.75,
       "volatility_pct": 25.46,
       "sharpe": -0.19,
-      "weight_pct": 6.52
+      "weight_pct": 5.31
     },
     {
       "ticker": "BAJAJFINSV",
@@ -604,7 +622,7 @@
       "return_pct": 5.76,
       "volatility_pct": 26.02,
       "sharpe": -0.03,
-      "weight_pct": 6.38
+      "weight_pct": 5.08
     },
     {
       "ticker": "EICHERMOT",
@@ -613,7 +631,7 @@
       "return_pct": 29.5,
       "volatility_pct": 26.1,
       "sharpe": 0.88,
-      "weight_pct": 6.36
+      "weight_pct": 5.05
     },
     {
       "ticker": "TECHM",
@@ -622,7 +640,7 @@
       "return_pct": 10.04,
       "volatility_pct": 27.53,
       "sharpe": 0.13,
-      "weight_pct": 6.03
+      "weight_pct": 4.54
     },
     {
       "ticker": "COALINDIA",
@@ -631,7 +649,7 @@
       "return_pct": 30.84,
       "volatility_pct": 27.79,
       "sharpe": 0.88,
-      "weight_pct": 5.97
+      "weight_pct": 4.45
     },
     {
       "ticker": "M&M",
@@ -640,7 +658,7 @@
       "return_pct": 33.61,
       "volatility_pct": 28.01,
       "sharpe": 0.97,
-      "weight_pct": 5.92
+      "weight_pct": 4.38
     },
     {
       "ticker": "CUMMINSIND",
@@ -649,7 +667,7 @@
       "return_pct": 37.01,
       "volatility_pct": 29.84,
       "sharpe": 1.02,
-      "weight_pct": 5.56
+      "weight_pct": 3.86
     },
     {
       "ticker": "BEL",
@@ -658,7 +676,7 @@
       "return_pct": 43.06,
       "volatility_pct": 30.86,
       "sharpe": 1.18,
-      "weight_pct": 5.38
+      "weight_pct": 3.61
     },
     {
       "ticker": "INDUSINDBK",
@@ -667,7 +685,7 @@
       "return_pct": 7.54,
       "volatility_pct": 33.27,
       "sharpe": 0.03,
-      "weight_pct": 4.99
+      "weight_pct": 3.11
     },
     {
       "ticker": "HAL",
@@ -676,7 +694,25 @@
       "return_pct": 50.91,
       "volatility_pct": 33.3,
       "sharpe": 1.33,
-      "weight_pct": 4.98
+      "weight_pct": 3.1
+    },
+    {
+      "ticker": "TATAELXSI",
+      "universe": "Emerging 10",
+      "cluster": 2,
+      "return_pct": -3.2,
+      "volatility_pct": 33.45,
+      "sharpe": -0.29,
+      "weight_pct": 3.07
+    },
+    {
+      "ticker": "SHRIRAMFIN",
+      "universe": "Nifty 50",
+      "cluster": 3,
+      "return_pct": 32.54,
+      "volatility_pct": 35.01,
+      "sharpe": 0.74,
+      "weight_pct": 2.81
     },
     {
       "ticker": "CGPOWER",
@@ -685,7 +721,7 @@
       "return_pct": 36.82,
       "volatility_pct": 35.85,
       "sharpe": 0.85,
-      "weight_pct": 4.63
+      "weight_pct": 2.68
     }
   ]
 }
