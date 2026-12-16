@@ -9,6 +9,7 @@ import seaborn as sns
 from sklearn.preprocessing import StandardScaler
 from sklearn.cluster import KMeans
 from sklearn.metrics import silhouette_score
+from scipy.optimize import minimize
 
 warnings.filterwarnings("ignore")
 
@@ -122,24 +123,41 @@ metrics_df["Cluster"] = [cluster_remap[c] for c in raw_labels]
 metrics_df["Cluster_Label"] = metrics_df["Cluster"].map(CLUSTER_NAMES)
 centroids = raw_centroids[vol_order]
 
-# -----------------------------
-# 5. Basket 2: Cluster-Diversified Portfolio (Inverse-Variance Weighted)
-# -----------------------------
-# Score stocks by risk-efficiency (high Sharpe per unit of volatility)
-metrics_df["Efficiency"] = metrics_df["Sharpe"] / metrics_df["Volatility"]
 
+# -----------------------------
+# 5. Basket 2: Cluster-Diversified Portfolio (Minimum-Variance Optimization)
+# -----------------------------
+# Select top 6 risk-adjusted stocks from each cluster (24 stocks total)
 selected_frames = []
 for c in range(OPTIMAL_K):
     cluster_subset = metrics_df[metrics_df["Cluster"] == c].sort_values(
-        by="Efficiency", ascending=False
-    ).head(5)
+        by="Sharpe", ascending=False
+    ).head(6)
     selected_frames.append(cluster_subset)
 
 selected_df = pd.concat(selected_frames).copy()
+opt_tickers = selected_df["Ticker"].tolist()
+n_assets = len(opt_tickers)
 
-# Inverse-variance weighting (1 / vol^2) to strongly reduce overall portfolio volatility
-inv_var = 1.0 / (selected_df["Volatility"].values ** 2)
-opt_weights = inv_var / inv_var.sum()
+# Annualized covariance matrix of the selected cluster stocks
+cov_matrix = returns[opt_tickers].cov() * 252
+
+def portfolio_volatility(weights):
+    return np.sqrt(np.dot(weights.T, np.dot(cov_matrix, weights)))
+
+# Constraints: weights sum to 1, each stock between 1% and 10% (keeps all clusters active)
+constraints = {"type": "eq", "fun": lambda w: np.sum(w) - 1.0}
+bounds = tuple((0.01, 0.10) for _ in range(n_assets))
+init_weights = np.ones(n_assets) / n_assets
+
+result = minimize(
+    portfolio_volatility,
+    init_weights,
+    method="SLSQP",
+    bounds=bounds,
+    constraints=constraints
+)
+opt_weights = result.x
 selected_df["Weight"] = opt_weights
 
 opt_tickers = selected_df["Ticker"].tolist()
